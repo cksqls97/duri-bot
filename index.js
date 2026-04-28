@@ -2,6 +2,14 @@ require('dotenv').config();
 const { Client, GatewayIntentBits, Collection } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
+const express = require('express');
+
+// Render 배포를 위한 간단한 웹 서버 (포트 바인딩용)
+const app = express();
+const port = process.env.PORT || 3000;
+app.get('/', (req, res) => res.send('DuriBot is running!'));
+app.listen(port, () => console.log(`서버가 포트 ${port}에서 실행 중입니다.`));
+
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
